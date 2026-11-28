@@ -59,6 +59,14 @@ assert.equal(A.safeEvent('contact_click', { method: 'email', link_type: 'https:/
 assert.equal(A.safeEvent('form_start', { form_type: ['contact'], site_mode: 'classique' }), null, 'seules des chaînes');
 assert.equal(A.safeEvent('form_start', { form_type: 'contact' }), null, 'paramètre manquant');
 assert.equal(A.safeEvent('form_start', null), null);
+assert.deepEqual(A.safeEvent('generate_lead', { form_type: 'panier', site_mode: 'classique' }), { form_type: 'panier', site_mode: 'classique' });
+assert.deepEqual(A.safeEvent('cta_click', { cta_place: 'hero' }), { cta_place: 'hero' });
+assert.equal(A.safeEvent('cta_click', { cta_place: 'Demander un devis gratuit' }), null, 'endroit hors liste');
+assert.equal(A.safeEvent('cta_click', {}), null, 'endroit manquant');
+assert.deepEqual(A.safeEvent('add_to_cart', { item_type: 'pack' }), { item_type: 'pack' });
+assert.equal(A.safeEvent('add_to_cart', { item_type: 'Pack Vitrine' }), null, 'jamais le nom de la prestation');
+assert.deepEqual(A.safeEvent('begin_checkout', {}), {});
+assert.deepEqual(A.safeEvent('begin_checkout', { value: 1500, currency: 'EUR' }), {}, 'pas de montant');
 for (const name of ['purchase', 'page_view', 'click', 'form_submit', '', 'Generate_Lead', 'jean@x.fr'])
   assert.equal(A.safeEvent(name, { form_type: 'contact' }), null, 'événement refusé : ' + name);
 

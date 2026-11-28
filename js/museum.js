@@ -231,7 +231,7 @@ const SECTIONS = {
     // Site (pages Réalisations) : projets à la une, dans cet ordre (avec
     // captures et lien en ligne), puis les autres. Un slug absent d'ici
     // passe en fin de liste.
-    featured: ['wild-kedougou', 'islaah', 'tournee', 'allsab-ms'],
+    featured: ['immoconnect', 'wild-kedougou', 'ugo', 'allsab-ms'],
     // Page Réalisations du site : un carrousel par groupe (3 au plus), dans
     // cet ordre. Seuls ces projets ont une page sur le site ; les autres
     // restent dans le mode aventure (leurs anciennes adresses /realisations/…

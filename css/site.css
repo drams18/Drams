@@ -10,6 +10,18 @@
 /* Inter auto-hébergée : regroupée par Vite (npm run build). */
 @import '@fontsource-variable/inter';
 
+/* Police de secours aux mesures d'Inter (Arial ajustée) : le texte garde
+   la même taille quand Inter arrive, donc rien ne saute à l'écran
+   (décalage du hero mesuré par Lighthouse le 28/11/2026). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Roboto');
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Palette « Cloud Dancer & Cobalt » (16/11/2026) : fond blanc cassé
      (Pantone 2026 Cloud Dancer), encre presque noire, un seul accent
@@ -48,7 +60,7 @@
 }
 
 :root {
-  --font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font: 'Inter Variable', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --radius: 14px;
   --radius-sm: 10px;
   --ease: cubic-bezier(.2,.7,.3,1);

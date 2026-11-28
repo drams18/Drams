@@ -57,15 +57,20 @@
   var UTM_VALUE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$/;
   // Événements que le site a le droit d'envoyer, et leurs seules valeurs.
   var VALUES = {
-    form_type: ['contact', 'devis'],
+    form_type: ['contact', 'devis', 'panier'],
     site_mode: ['classique', 'aventure'],
     method: ['email', 'phone', 'sms', 'linkedin', 'whatsapp', 'instagram'],
     link_type: ['app', 'webmail', 'copy', 'profile'],
+    cta_place: ['topbar', 'menu', 'hero', 'problem', 'offer', 'service', 'callbar', 'contact', 'footer', 'other'],
+    item_type: ['pack', 'service'],
   };
   var EVENTS = {
     form_start: ['form_type', 'site_mode'],
     generate_lead: ['form_type', 'site_mode'],
     contact_click: ['method', 'link_type', 'site_mode'],
+    cta_click: ['cta_place'],
+    add_to_cart: ['item_type'],
+    begin_checkout: [],
   };
 
   // ── Filtres (fonctions pures, testées par tests/analytics.test.mjs) ──

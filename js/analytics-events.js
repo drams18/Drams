@@ -5,14 +5,21 @@
                      formulaire et par page)
      generate_lead   demande réellement partie : EmailJS a répondu OK
      contact_click   clic sur un moyen de contact (e-mail, téléphone,
-                     SMS, LinkedIn)
+                     SMS, LinkedIn, WhatsApp, Instagram)
+     cta_click       clic sur un bouton « Demander un devis » (lien vers
+                     /devis), avec l'endroit de la page où il se trouve
+     add_to_cart     /tarifs : un pack ou une prestation ajouté au panier
+     begin_checkout  /tarifs : « Valider mon panier »
 
    Ce fichier n'envoie rien lui-même : il passe par Analytics.event(),
    qui ne laisse rien sortir sans accord (js/analytics.js).
 
    Paramètres : uniquement des valeurs fixes écrites ici. Jamais un nom,
    une adresse, un numéro, un message, ni le contenu d'un champ.
-     form_type       'contact' | 'devis'
+     form_type       'contact' | 'devis' | 'panier'
+     cta_place       'topbar' | 'menu' | 'hero' | 'problem' | 'offer' |
+                     'service' | 'callbar' | 'contact' | 'footer' | 'other'
+     item_type       'pack' | 'service'
      site_mode       'classique' | 'aventure'
      method          'email' | 'phone' | 'sms' | 'linkedin'
      link_type       'app' | 'webmail' | 'copy' | 'profile'
@@ -34,7 +41,8 @@
   }
 
   function formParams(e) {
-    var type = e.detail && e.detail.type === 'devis' ? 'devis' : 'contact';
+    var t = e.detail && e.detail.type;
+    var type = t === 'devis' || t === 'panier' ? t : 'contact';
     return { form_type: type, site_mode: siteMode() };
   }
 
@@ -68,10 +76,42 @@
     return null;
   }
 
+  // ── Boutons « Demander un devis » ────────────────────────
+  // L'endroit est déduit du bloc qui contient le lien, jamais de son texte.
+  var DEVIS = /^(https:\/\/(www\.)?arphandrame\.fr)?\/devis(\.html)?\/?([?#]|$)/i;
+  function ctaPlace(a) {
+    if (a.closest('.callbar')) return 'callbar';
+    if (a.closest('.topbar__actions')) return 'topbar';
+    if (a.closest('.nav')) return 'menu';
+    if (a.closest('.hero')) return 'hero';
+    if (a.closest('.problem')) return 'problem';
+    if (a.closest('.offer, .pack')) return 'offer';
+    if (a.closest('.foot')) return 'footer';
+    if (a.closest('#contact, .cta')) return 'contact';
+    if (doc.body.classList.contains('p-service')) return 'service';
+    return 'other';
+  }
+
+  // ── Panier de /tarifs (boutons de js/panier.js) ──────────
+  // En capture : aria-pressed est encore l'état d'avant le clic, donc
+  // « false » = le visiteur ajoute (un second clic retire, rien n'est envoyé).
+  function cartEvent(t) {
+    var add = t.closest('[data-add]');
+    if (add) {
+      if (add.getAttribute('aria-pressed') === 'true') return;
+      send('add_to_cart', { item_type: add.classList.contains('pack__add') ? 'pack' : 'service' });
+      return;
+    }
+    if (t.closest('[data-checkout]')) send('begin_checkout', {});
+  }
+
   // Phase de capture : certains liens referment leur fenêtre au clic.
   doc.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    cartEvent(t);
+    var d = t.closest('a[href]');
+    if (d && DEVIS.test(d.getAttribute('href') || '')) { send('cta_click', { cta_place: ctaPlace(d) }); return; }
     var c = contactOf(t);
     if (!c) return;
     c.site_mode = siteMode();

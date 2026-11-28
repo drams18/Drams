@@ -80,10 +80,13 @@
 /* Version canvas (js/fx.js) : même sol, sans masque ni surface 3D géante
    à recomposer à chaque image. La version CSS ci-dessus reste pour les
    visiteurs sans effets. */
-.hero__floor.hero__floor--c { left: 0; right: 0; height: 50%; transform: none; -webkit-mask-image: none; mask-image: none; }
-.hero__floor.hero__floor--c::before { content: none; }
+/* Avec effets (.fx, posée avant l'affichage par js/theme.js), le sol a
+   tout de suite la taille du canvas : il ne change pas de forme quand
+   js/fx.js le dessine (décalage de mise en page mesuré le 28/11/2026). */
+.fx .hero__floor, .hero__floor.hero__floor--c { left: 0; right: 0; height: 50%; transform: none; -webkit-mask-image: none; mask-image: none; }
+.fx .hero__floor::before, .hero__floor.hero__floor--c::before { content: none; }
 .hero__floor--c canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (max-width: 899px) { .hero__floor.hero__floor--c { height: 32%; } }
+@media (max-width: 899px) { .fx .hero__floor, .hero__floor.hero__floor--c { height: 32%; } }
 
 /* Halo qui suit le pointeur (déplacé par js/fx.js) */
 .hero__spot {

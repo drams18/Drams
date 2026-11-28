@@ -247,7 +247,6 @@ function topbar(current) {
       <a class="brand" href="/"${current === 'home' ? ' aria-current="page"' : ''}><img class="brand__logo" src="/assets/img/logo.svg" alt="" width="30" height="30"><span class="brand__txt"><span class="brand__name">${esc(NAME)}</span><span class="brand__job" data-alt="${esc(JOB_ALT.join('|'))}">${JOB}</span></span></a>
       <nav class="nav" id="site-nav" aria-label="Pages du site">
         ${nav}
-        <a class="nav__extra" href="/aventure" data-switch-adventure>${icon('gamepad')}Mode aventure</a>
         <a class="btn btn--cta btn--lg nav__cta" href="/devis">Demander un devis gratuit${icon('arrow')}</a>
       </nav>
       <div class="topbar__actions">
@@ -312,7 +311,6 @@ function footer() {
       <nav class="foot__col" aria-label="Plus">
         <p class="foot__t">Plus</p>
         <a href="/aventure" data-switch-adventure>Mode aventure</a>
-        <a href="${CV_URL}" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="/avis" data-review-entry hidden>Avis Google</a>
         <a href="/mentions-legales">Mentions légales</a>
         <a href="/confidentialite">Confidentialité</a>
@@ -632,7 +630,7 @@ function homePage() {
           <img class="hero__seal" src="/assets/img/logo.svg" alt="" width="520" height="520" decoding="async">
           <div class="hero__stage" data-tilt>
             <figure class="mock mock--browser hero__browser">
-              <div class="mock__bar"><i></i><i></i><i></i><span>wild-kedougou-experience</span></div>
+              <div class="mock__bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
               <img src="${heroShot.src}" srcset="${heroCover.src} ${heroCover.size.w}w, ${heroShot.src} ${heroShot.size.w}w" sizes="(max-width: 900px) 88vw, 560px" alt="" width="${heroShot.size.w}" height="${heroShot.size.h}" decoding="async" fetchpriority="high">
             </figure>
             <figure class="mock mock--phone hero__phone"><img src="${phoneShot.src}" alt="" width="${phoneShot.size.w}" height="${phoneShot.size.h}" decoding="async"></figure>
@@ -689,7 +687,7 @@ function homePage() {
         <header class="sec__head">
           <p class="kicker">Réalisations</p>
           <h2 class="sec__t" id="re-t">Ce que j’ai déjà construit</h2>
-          <p class="sec__lead">Un site de réservation, des applications publiées sur l’App Store, un outil de gestion d’entreprise : chaque projet expliqué simplement.</p>
+          <p class="sec__lead">Un outil de gestion pour un conseiller immobilier, un site de réservation, une commande à emporter en ligne : chaque projet expliqué simplement.</p>
         </header>
         <div class="rails rails--home">
           <section class="rail" aria-label="Projets à la une" data-rail>

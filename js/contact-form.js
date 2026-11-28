@@ -13,7 +13,7 @@
                      from_email, message attendus par le template)
 
    Suivi (js/analytics-events.js) : deux événements DOM sur document,
-   detail { type: 'contact' | 'devis' }, sans aucune donnée du formulaire.
+   detail { type: 'contact' | 'devis' | 'panier' }, sans aucune donnée du formulaire.
      lead:start   première saisie dans un formulaire préparé par warm()
      lead:sent    EmailJS a confirmé l'envoi (jamais au simple clic)
    ══════════════════════════════════════════════════════ */
@@ -27,8 +27,10 @@
 
   var loading = null;
 
-  // Formulaire de devis (devis.html, construire-projet) ou de contact.
+  // Panier de /tarifs, formulaire de devis (devis.html, construire-projet)
+  // ou de contact.
   function kind(form) {
+    if (form && form.classList && form.classList.contains('cart__form')) return 'panier';
     return form && form.elements && form.elements.client_email ? 'devis' : 'contact';
   }
   function emit(name, form) {
@@ -74,7 +76,7 @@
   // est réutilisé : un seul e-mail, un seul « lead:sent ».
   // Objet du mail ({{subject}} dans le modèle) : data-subject du
   // formulaire, sinon selon le type. Champ caché créé au besoin.
-  var SUBJECT = { devis: 'Demande de devis', contact: 'Message depuis le site' };
+  var SUBJECT = { devis: 'Demande de devis', contact: 'Message depuis le site', panier: 'Panier tarifs' };
   function setSubject(form) {
     if (!form || !form.elements) return;
     var f = form.elements.subject;

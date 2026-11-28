@@ -43,7 +43,7 @@ Créés :
 |---|---|
 | `js/consent.js` | Choix du visiteur : stockage, bandeau, panneau de préférences, accès permanent. Ne charge aucun traceur. |
 | `js/analytics.js` | Configuration GA4, chargement de `gtag.js` après accord, arrêt au retrait, page vue. Tous les filtres de ce qui part chez Google. |
-| `js/analytics-events.js` | `form_start`, `generate_lead`, `contact_click`. |
+| `js/analytics-events.js` | `form_start`, `generate_lead`, `contact_click`, `cta_click` (bouton devis + endroit `cta_place`), `add_to_cart` (`item_type` pack/service), `begin_checkout` (« Valider mon panier »). `form_type` vaut aussi `panier` pour le formulaire du panier de /tarifs. |
 | `tests/consent.test.mjs` | Tests des règles de consentement (Node, sans navigateur). |
 | `tests/analytics.test.mjs` | Tests des filtres (adresses, page d'origine, événements, cookies), avec des données personnelles en entrée. |
 | `tests/analytics.e2e.mjs` | Tests dans Chrome : scénarios A à I. |
