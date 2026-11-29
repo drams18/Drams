@@ -100,6 +100,21 @@
     "index": true
   },
   {
+    "file": "site-internet-coiffeur.html",
+    "path": "site-internet-coiffeur",
+    "index": true
+  },
+  {
+    "file": "site-internet-institut-de-beaute.html",
+    "path": "site-internet-institut-de-beaute",
+    "index": true
+  },
+  {
+    "file": "site-internet-boulangerie.html",
+    "path": "site-internet-boulangerie",
+    "index": true
+  },
+  {
     "file": "a-propos.html",
     "path": "a-propos",
     "index": true

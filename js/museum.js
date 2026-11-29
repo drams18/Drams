@@ -188,6 +188,8 @@ const SECTIONS = {
     whatsappText: 'Bonjour Arphan, je vous contacte depuis votre site au sujet d\'un projet.',
     instagram: 'https://www.instagram.com/nahpra.dev/',
     tiktok: 'https://www.tiktok.com/@nahpra.dev',
+    // Page Facebook : données structurées seulement (pas de bulle de contact).
+    facebook: 'https://www.facebook.com/profile.php?id=61597020594309',
     links: [
       { label: 'GitHub', url: 'https://github.com/drams18', color: '#f0f0f0' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/arphan-drame/', color: '#0a66c2' },
@@ -212,6 +214,8 @@ const SECTIONS = {
     vat: 'TVA non applicable, article 293 B du CGI',
     area: 'Île-de-France',
     priceRange: '€€',
+    // Horaires : les mêmes que sur la fiche Google et dans les annuaires.
+    hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:00', text: 'du lundi au vendredi, de 9 h à 19 h' },
   },
 
   projets: {

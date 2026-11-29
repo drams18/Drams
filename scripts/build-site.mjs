@@ -331,7 +331,7 @@ const WEBSITE_ID  = `${SITE_URL}#website`;
 // médiateur de la consommation à désigner.
 const PRO_ONLY = 'Prestations réservées aux professionnels';
 const PRO_WHO = 'commerces, artisans, indépendants, entreprises et associations';
-const SAME_AS = [IG_URL, LINKEDIN, GITHUB, TIKTOK, GOOGLE_PROFILE].filter(Boolean);
+const SAME_AS = [IG_URL, LINKEDIN, GITHUB, TIKTOK, contact.facebook, GOOGLE_PROFILE].filter(Boolean);
 
 function clean(v) {
   if (Array.isArray(v)) return v.map(clean).filter(x => x != null);
@@ -361,6 +361,7 @@ const business = () => ({
   areaServed: { '@type': 'AdministrativeArea', name: AREA },
   audience: { '@type': 'BusinessAudience', name: `Professionnels : ${PRO_WHO}` },
   priceRange: biz.priceRange,
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: biz.hours.days, opens: biz.hours.opens, closes: biz.hours.closes },
   founder: { '@id': PERSON_ID },
   sameAs: SAME_AS,
 });
@@ -1197,7 +1198,7 @@ const SERVICE_PAGES = [
     text: [
       'Quand un client entend parler de vous, il vous cherche sur Google. Un site vitrine lui montre en quelques secondes ce que vous faites, où vous êtes, vos horaires et comment vous joindre. C’est aussi ce qui vous permet d’apparaître dans les résultats de recherche, au lieu de dépendre seulement d’Instagram ou du bouche-à-oreille.',
       'Je m’occupe de la création de site vitrine de A à Z : les pages, la mise en forme de vos textes et de vos photos, le nom de domaine, l’hébergement et la mise en ligne. Le site est codé sur mesure, pensé d’abord pour le téléphone et préparé pour Google dès le départ.',
-      () => `Vous n’avez besoin que d’une page pour présenter une offre ? Une landing page suffit, ${priceText(serviceByName('Landing page'))}.`,
+      () => `Vous n’avez besoin que d’une page pour présenter une offre ? Je propose aussi la création de landing page, ${priceText(serviceByName('Landing page'))}.`,
     ],
     gets: ['Nom de domaine enregistré à votre nom', 'Le site vous appartient une fois réglé'],
     faq: [
@@ -1301,7 +1302,7 @@ const SERVICE_PAGES = [
     h2: 'Être trouvé par les clients du quartier',
     text: [
       'Quand quelqu’un cherche « coiffeur Paris 18 » ou « plombier près de moi », Google affiche d’abord une carte avec quelques établissements. Le référencement local, c’est le travail qui vous aide à apparaître dans cette carte et dans les résultats de votre zone.',
-      'Je crée ou je reprends votre fiche Google : catégories, horaires, services, zone d’intervention, photos, liens vers votre site, votre téléphone et vos réseaux. Une fiche complète et à jour donne à Google et à vos clients les informations dont ils ont besoin.',
+      'La création de fiche Google, ou la reprise de celle que vous avez : je remplis les catégories, horaires, services, zone d’intervention, photos et liens vers votre site, votre téléphone et vos réseaux. Une fiche complète et à jour donne à Google et à vos clients les informations dont ils ont besoin.',
       () => `Pour aller plus loin, un audit SEO (${priceText(serviceByName('Audit SEO'))}) fait le point sur votre site et votre présence sur Google, avec un plan d’action clair.`,
     ],
     gets: [],
@@ -1311,6 +1312,73 @@ const SERVICE_PAGES = [
       FAQ_PAY,
     ],
     projects: ['wild-kedougou'],
+  },
+];
+// Pages métier (29/11/2026) : mêmes gabarit, prix et règles que les pages
+// services. Une page = de vrais besoins du métier, pas une copie par quartier.
+const TRADE_PAGES = [
+  {
+    slug: 'site-internet-coiffeur', kw: 'site internet coiffeur', offer: 'reservation', icon: 'calendar', trade: 'Salons de coiffure et barbiers',
+    h1: 'Site internet pour coiffeur et barbier',
+    title: `Site internet coiffeur et barbier à ${biz.city} · ${NAME}`,
+    services: ['Site vitrine', 'Système de réservation / prise de RDV', 'Fiche Google Business Profile'],
+    lead: 'Vos prestations, vos tarifs et vos créneaux libres au même endroit : vos clients réservent seuls, même quand vous avez les mains prises.',
+    desc: () => `Site internet coiffeur ou site internet barbier à ${biz.city} et en ${AREA} : prestations, tarifs, rendez-vous en ligne, fiche Google. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    h2: 'Un site internet coiffeur, qu’est-ce que ça change ?',
+    text: [
+      'En pleine coupe, vous ne pouvez pas répondre au téléphone. Avec la prise de rendez-vous en ligne, le client choisit sa prestation et un créneau libre depuis son téléphone, le soir ou le dimanche, et reçoit sa confirmation par e-mail.',
+      'Un site internet coiffeur ou un site internet barbier montre aussi ce qu’un profil Instagram ne montre pas d’un coup d’œil : vos tarifs, vos horaires, votre adresse et l’accès au salon. Je le crée de A à Z avec vos textes et vos photos, pensé d’abord pour le téléphone.',
+      () => `Vous avez déjà un outil de rendez-vous et vous voulez le garder ? Je crée le site (${priceText(serviceByName('Site vitrine'))}) et j’y place le lien vers votre outil.`,
+    ],
+    gets: ['Vos prestations et vos tarifs, faciles à lire', 'Photos de vos réalisations', 'Itinéraire, horaires et appel en un geste'],
+    faq: [
+      { q: 'Combien coûte un site pour un salon de coiffure ?', a: () => `Un site vitrine commence à ${serviceByName('Site vitrine').price} et la réservation en ligne à ${serviceByName('Système de réservation / prise de RDV').price}. Le prix dépend de vos prestations et de vos règles (durées, acompte, rappels) : il est fixé dans le devis, avant de commencer.` },
+      { q: 'J’ai seulement Instagram, est-ce suffisant ?', a: 'Instagram montre bien votre travail. Un site le complète : il peut apparaître sur Google quand quelqu’un cherche un salon près de chez lui, et il donne tout de suite les tarifs, les horaires et la prise de rendez-vous.' },
+      FAQ_OWN,
+    ],
+    projects: ['wild-kedougou'],
+  },
+  {
+    slug: 'site-internet-institut-de-beaute', kw: 'site internet institut de beauté', offer: 'reservation', icon: 'calendar', trade: 'Instituts et esthéticiennes',
+    h1: 'Site internet pour institut de beauté',
+    title: `Site internet institut de beauté et esthéticienne à ${biz.city} · ${NAME}`,
+    services: ['Site vitrine', 'Système de réservation / prise de RDV', 'Fiche Google Business Profile'],
+    lead: 'Vos soins, leur durée, leur prix et vos disponibilités : vos clientes et clients savent tout avant de réserver.',
+    desc: () => `Site internet institut de beauté ou esthéticienne à ${biz.city} : soins, tarifs, réservation en ligne et fiche Google. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    h2: 'Présenter vos soins, remplir votre agenda',
+    text: [
+      'Durée du soin, prix, préparation : ces questions reviennent à chaque message. Un site internet institut de beauté y répond une fois pour toutes, avec une fiche claire par soin.',
+      'La réservation en ligne tient compte de la durée de chaque soin et de vos horaires. La confirmation part par e-mail et le rendez-vous s’ajoute à votre agenda : vous répondez à moins de messages et vous gardez la main sur votre planning.',
+      'Un site internet esthéticienne convient aussi si vous travaillez à domicile ou en cabine partagée : je peux afficher votre zone de déplacement sans publier votre adresse.',
+    ],
+    gets: ['Une présentation claire de chaque soin', 'Durées et prix à jour', 'Appel, WhatsApp ou réservation en un geste'],
+    faq: [
+      { q: 'Combien coûte un site pour un institut de beauté ?', a: () => `Un site vitrine commence à ${serviceByName('Site vitrine').price} et la réservation en ligne à ${serviceByName('Système de réservation / prise de RDV').price}. Après un premier échange gratuit, je vous envoie un devis détaillé : le prix est fixé avant de commencer.` },
+      { q: 'Peut-on demander un acompte à la réservation ?', a: 'C’est possible selon l’outil de paiement choisi. On en parle au premier échange et le devis précise ce qui est compris.' },
+      FAQ_OWN,
+    ],
+    projects: ['wild-kedougou'],
+  },
+  {
+    slug: 'site-internet-boulangerie', kw: 'site internet boulangerie', offer: 'site-vitrine', icon: 'bag', trade: 'Boulangeries et commerces de bouche',
+    h1: 'Site internet pour boulangerie',
+    title: `Site internet boulangerie à ${biz.city} · Click and collect · ${NAME}`,
+    services: ['Site vitrine', 'E-commerce (WooCommerce ou sur mesure)', 'Fiche Google Business Profile'],
+    lead: 'Vos produits, vos horaires et, si vous le souhaitez, la commande à retirer en boutique, depuis un téléphone.',
+    desc: () => `Site internet boulangerie à ${biz.city} et en ${AREA} : produits, horaires, fiche Google et site click and collect. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    h2: 'De la recherche Google à la commande retirée',
+    text: [
+      'Êtes-vous ouvert dimanche ? Peut-on commander un gâteau pour samedi ? Un site internet boulangerie répond à ces questions sans que vous ayez à décrocher, avec des horaires à jour, vos spécialités et un moyen simple de vous joindre.',
+      'Pour aller plus loin, un site click and collect permet à vos clients de commander en ligne et de passer retirer à l’heure choisie. Vous préparez à l’avance et la file avance plus vite.',
+      'J’ai conçu et développé Ugo, une plateforme de commande à emporter pensée pour les boulangers et les restaurateurs (projet personnel) : menu en ligne, choix de l’heure de retrait, suivi de commande et espace commerçant. Vous pouvez essayer la démo.',
+    ],
+    gets: ['Vos produits et vos spécialités en photos', 'Horaires et fermetures faciles à trouver', 'Itinéraire et appel en un geste'],
+    faq: [
+      { q: 'Combien coûte un site pour une boulangerie ?', a: () => `Un site vitrine commence à ${serviceByName('Site vitrine').price}. Avec la commande en ligne sur mesure, comptez à partir de ${serviceByName('E-commerce (WooCommerce ou sur mesure)').price}. Le prix est fixé dans le devis, avant de commencer.` },
+      { q: 'Faut-il que le client paie en ligne ?', a: 'Pas forcément. La commande peut être payée en boutique au moment du retrait, ou en ligne : vous choisissez.' },
+      FAQ_OWN,
+    ],
+    projects: ['ugo'],
   },
 ];
 const servicePageOf = (offerId) => SERVICE_PAGES.find(s => s.offer === offerId || s.care === offerId);
@@ -1332,7 +1400,7 @@ function servicePage(s) {
   };
   const projs = s.projects.map(bySlug).filter(Boolean);
   const others = SERVICE_PAGES.filter(o => o !== s);
-  const main = `${pageHead('Services', s.h1, esc(s.lead), `
+  const main = `${pageHead(s.trade ? 'Votre métier' : 'Services', s.h1, esc(s.lead), `
       <ul class="svc-prices" aria-label="Tarifs">${svcs.map(v => `
         <li><span>${esc(v.name)}</span><span class="price">${priceHtml(v)}</span></li>`).join('')}
       </ul>${packsOf(svcs).length ? `
@@ -1402,10 +1470,14 @@ function servicePage(s) {
 
     <nav class="sec svc-more" aria-labelledby="svc-o">
       <div class="wrap">
-        <h2 class="block__t" id="svc-o">Mes autres services</h2>
+        <h2 class="block__t" id="svc-o">${s.trade ? 'Mes services' : 'Mes autres services'}</h2>
         <ul class="svc-links">${others.map(o => `
           <li><a href="/${o.slug}">${icon(o.icon)}<span>${esc(o.h1)}</span>${icon('arrow', 'ico ico--xs')}</a></li>`).join('')}
           <li><a href="/tarifs">${icon('doc')}<span>Tous les tarifs</span>${icon('arrow', 'ico ico--xs')}</a></li>
+        </ul>
+        <h2 class="block__t svc-more__t" id="svc-m">Par métier</h2>
+        <ul class="svc-links" aria-labelledby="svc-m">${TRADE_PAGES.filter(o => o !== s).map(o => `
+          <li><a href="/${o.slug}">${icon(o.icon)}<span>${esc(o.trade)}</span>${icon('arrow', 'ico ico--xs')}</a></li>`).join('')}
         </ul>
       </div>
     </nav>
@@ -1519,7 +1591,7 @@ function contactPage() {
             <span class="orb__l">${esc(w.label)}</span>
             <span class="orb__v">${esc(w.orb || w.value)}</span>
           </a></li>`;
-  const main = `${pageHead('Contact', 'Parlons de votre projet', 'Un premier échange gratuit et sans engagement. Choisissez le moyen le plus simple pour vous : je vous réponds sous 48 h.')}
+  const main = `${pageHead('Contact', 'Parlons de votre projet', 'Un premier échange gratuit et sans engagement. Choisissez le moyen le plus simple pour vous : je vous réponds sous 48 h. Joignable ' + biz.hours.text + '.')}
     <div class="wrap orbit">
       <span class="orbit__ring" aria-hidden="true"></span>
       <h2 class="sr-only" id="ways-t">Me joindre directement</h2>
@@ -1719,7 +1791,7 @@ function writePage(file, html) {
 rmSync(join(ROOT, 'realisations'), { recursive: true, force: true });
 
 const built = [
-  homePage(), realisationsPage(), ...ordered.map(projectPage), tarifsPage(), ...SERVICE_PAGES.map(servicePage), aproposPage(), contactPage(),
+  homePage(), realisationsPage(), ...ordered.map(projectPage), tarifsPage(), ...[...SERVICE_PAGES, ...TRADE_PAGES].map(servicePage), aproposPage(), contactPage(),
   devisPage(), avisPage(), legalPage(), privacyPage(), notFoundPage(),
 ];
 for (const [page, html] of built) {
