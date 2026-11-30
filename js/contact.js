@@ -21,7 +21,7 @@
   var doc = global.document;
 
   // ── Coordonnées, NE PAS dupliquer / inventer ailleurs ─────
-  var EMAIL = 'arphandrame0@gmail.com';
+  var EMAIL = 'contact@arphandrame.fr';
   var PHONE = '07 67 31 84 26';
   var PHONE_TEL = PHONE.replace(/[^\d+]/g, ''); // "0767318426"
 

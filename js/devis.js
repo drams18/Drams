@@ -19,7 +19,7 @@
   var doc = document;
   var STORAGE_KEY = 'drame.buildproject';
   var NO_CHOICE = 'Aucun choix';
-  var CONTACT_EMAIL = 'arphandrame0@gmail.com';
+  var CONTACT_EMAIL = 'contact@arphandrame.fr';
   var UNKNOWN = '__unknown__';
 
   // Valeurs (value) identiques à src/construire/steps.js : ce sont elles qui

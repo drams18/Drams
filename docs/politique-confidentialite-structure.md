@@ -16,7 +16,7 @@ rédigées : elles dépendent de votre statut.
 |---|---|---|
 | Identité juridique de l'éditeur : nom, statut (micro-entrepreneur, société…), numéro SIREN / SIRET | Identifier le responsable du traitement ; aussi exigée par les mentions légales | Absente. Le site affiche « Arphan Drame · Développeur web freelance · Île-de-France », et « DevPhantom » comme employeur dans les données structurées. Lequel édite le site n'est écrit nulle part. |
 | Adresse postale de contact | Mentions légales, exercice des droits par courrier | Absente |
-| Adresse e-mail dédiée aux demandes sur les données | Exercice des droits | Seule `arphandrame0@gmail.com` (contact général) figure dans le projet. À confirmer ou remplacer. |
+| Adresse e-mail dédiée aux demandes sur les données | Exercice des droits | Seule `contact@arphandrame.fr` (contact général) figure dans le projet. À confirmer ou remplacer. |
 | Directeur de la publication | Mentions légales | Absent |
 | Hébergeur : raison sociale, adresse, téléphone | Mentions légales | Le projet indique seulement « Cloudflare Pages ». Les coordonnées légales de l'entité Cloudflare concernée ne sont pas dans le projet. |
 | Bases légales retenues pour chaque traitement | Information obligatoire | Non décidées (propositions à valider plus bas) |

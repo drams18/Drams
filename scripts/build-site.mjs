@@ -1754,7 +1754,7 @@ function privacyPage() {
         <li><strong>EmailJS</strong> (EmailJS Pte. Ltd., Singapour) : achemine les messages des formulaires jusqu’à ma boîte e-mail.</li>
         <li><strong>Google (Gmail)</strong> : ma messagerie, où les messages sont reçus et conservés.</li>
         <li><strong>Google Analytics</strong> (Google Ireland Ltd) : mesure d’audience, uniquement après votre accord.</li>
-        <li><strong>Cloudflare</strong> : hébergement et distribution du site (adresse IP, journaux techniques).</li>
+        <li><strong>Cloudflare</strong> : hébergement et distribution du site (adresse IP, journaux techniques), transmission vers ma messagerie des e-mails envoyés à ${esc(contact.email)}.</li>
         <li><strong>jsDelivr</strong> : fournit le petit programme d’envoi des formulaires, chargé quand vous commencez à en remplir un.</li>
       </ul>
       <p>Certains de ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Google et Cloudflare adhèrent au cadre de protection des données UE-États-Unis (Data Privacy Framework). Les serveurs d’EmailJS sont situés aux États-Unis : ce transfert est encadré par les clauses contractuelles types de la Commission européenne.</p>

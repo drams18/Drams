@@ -13,7 +13,7 @@ import { h, clear, focusFirst, trapTab } from '../aventure/ui/dom.js';
 import { volumeControl } from '../aventure/ui/VolumeControl.js';
 import { STEPS } from './steps.js';
 
-const CONTACT_EMAIL = 'arphandrame0@gmail.com';   // repli affiché si l'envoi échoue
+const CONTACT_EMAIL = 'contact@arphandrame.fr';   // repli affiché si l'envoi échoue
 
 export class BuildUI {
   /* on : { back(), next(), interact(), sound(), volume(v), sfx(name),

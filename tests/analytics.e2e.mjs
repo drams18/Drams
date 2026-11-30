@@ -192,7 +192,7 @@ await p.eval('document.addEventListener("click", e => { if (e.target.closest("a"
 await p.eval('document.querySelector("[data-contact-cta]").click()'); await p.sleep(300);
 await p.eval('document.querySelector(".cw-svc").click()');
 ok('C contact_click (webmail, widget)', await until(() => named('contact_click').some(e => e['ep.link_type'] === 'webmail')));
-const OWNER = /arphandrame0|0767318426|07 67 31/;
+const OWNER = /arphandrame0|contact@arphandrame|0767318426|07 67 31/;
 ok('C contact_click : ni adresse ni numéro dans nos événements', !named('contact_click').some(e => OWNER.test(JSON.stringify(e))));
 
 // ══ E. Formulaires (accord donné) ═══════════════════════
@@ -367,7 +367,7 @@ ok('G liens de contact : aucun « click » automatique sur ces liens', !events()
 reset(); await fresh('/classique/contact', 1500);
 await until(() => pvOf('/classique/contact').length >= 1, 9000);
 await p.eval('document.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); }, true)');
-await p.eval(`(() => { for (const href of ['tel:0767318426', 'sms:0767318426?&body=MESSAGE-SECRET-42', 'mailto:arphandrame0@gmail.com?subject=MESSAGE-SECRET-42&body=Jean%20Testeur']) { const a = document.createElement('a'); a.href = href; a.textContent = 'x'; document.body.appendChild(a); a.click(); } })()`);
+await p.eval(`(() => { for (const href of ['tel:0767318426', 'sms:0767318426?&body=MESSAGE-SECRET-42', 'mailto:contact@arphandrame.fr?subject=MESSAGE-SECRET-42&body=Jean%20Testeur']) { const a = document.createElement('a'); a.href = href; a.textContent = 'x'; document.body.appendChild(a); a.click(); } })()`);
 ok('G tel / sms / mailto : trois contact_click', await until(() => named('contact_click').length === 3), named('contact_click').map(e => e['ep.method']).join(','));
 await quiet(2500);
 ok('G tel / sms / mailto : rien d\'autre que le moyen de contact', leaks().length === 0 && !OWNER.test(rawAll()), leaks().join(','));
@@ -596,7 +596,7 @@ const ownerLeak = auto.filter(e => OWNER.test(decodeURIComponent(JSON.stringify(
 if (ownerLeak.length) results.push(`WARN ${[...new Set(ownerLeak.map(e => e.en))].join(', ')} automatique : transmet l'adresse ou le numéro du site (lien cliqué). Désactiver « Clics sortants » dans GA4.`);
 const everything = decodeURIComponent(archive.map(h => h.url + '\n' + h.body).join('\n').replace(/\+/g, ' '));
 ok('Bilan : aucun objet, corps, destinataire ou lien de messagerie dans aucun appel', !/zzrecherchezz|mail\.google|outlook\.live|mailto:|sms:|tel:|[?&](su|subject|body)=/i.test(everything) && !OWNER.test(everything),
-  (everything.match(/.{0,50}(zzrecherchezz|mail\.google|outlook\.live|mailto:|arphandrame0).{0,40}/i) || [''])[0]);
+  (everything.match(/.{0,50}(zzrecherchezz|mail\.google|outlook\.live|mailto:|arphandrame0|contact@arphandrame).{0,40}/i) || [''])[0]);
 const titles = [...new Set(parse(archive).map(e => e.dt).filter(Boolean))];
 ok('Bilan : titres de page sans donnée personnelle', titles.every(t => !/@|\d{6,}|zzrecherchezz|Testeur|SECRET/i.test(t)), titles.join(' | '));
 const allLeaks = PII.filter(x => decodeURIComponent(archive.map(h => h.url + '\n' + h.body).join('\n').replace(/\+/g, ' ')).includes(x));

@@ -181,7 +181,7 @@ const SECTIONS = {
     id: 'contact',
     label: 'CONTACT',
     accent: '#ff2bb0',
-    email: 'arphandrame0@gmail.com',
+    email: 'contact@arphandrame.fr',
     phone: '07 67 31 84 26',
     // Même numéro pour WhatsApp (wa.me attend le numéro international, sans +).
     whatsapp: '33767318426',
@@ -610,9 +610,7 @@ const SECTIONS = {
         role: 'Projet en cours, réalisé pour un ami : création et intégration d\'un site vitrine WordPress.',
         desc: 'Site vitrine WordPress. Projet en cours : ni livré ni terminé à ce jour.',
         status: 'En cours',
-        links: [
-          { label: 'Voir le site', url: 'https://poolparty-experience.fr/' },
-        ],
+        links: [],
         accent: '#ff2bb0',
       },
       {
