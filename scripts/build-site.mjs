@@ -1182,7 +1182,8 @@ function cartHtml() {
 // dans SERVICES (jamais écrits ici), engagements repris de la FAQ (délais,
 // propriété, paiement) : rien d'inventé, pas de promesse de résultat.
 // kw : expression suivie dans rankingCoach, à garder telle quelle dans le
-// titre, le h1 et le texte.
+// texte (et dans le titre et le h1 des prestations).
+// more : sections de conseil facultatives (t, p, list), sous le texte.
 const LOCAL_LINE = `Je suis développeur web freelance à ${biz.city} ${biz.postalCode.slice(-2).replace(/^0/, '')}e et je travaille avec les commerces, artisans et indépendants de toute l’${AREA}. Vous avez un seul interlocuteur, du premier échange jusqu’après la mise en ligne.`;
 const FAQ_OWN = FAQ.find(f => /appartient/.test(f.q));
 const FAQ_PAY = FAQ.find(f => /paiement/.test(f.q));
@@ -1190,10 +1191,10 @@ const SERVICE_PAGES = [
   {
     slug: 'creation-site-vitrine', kw: 'création de site vitrine', offer: 'site-vitrine', icon: 'site',
     h1: `Création de site vitrine à ${biz.city}`,
-    title: `Création de site vitrine à ${biz.city} · ${NAME}`,
+    title: `Création de site vitrine à ${biz.city} dès ${serviceByName('Site vitrine').price} · ${NAME}`,
     services: ['Site vitrine', 'Landing page'],
     lead: 'Un site de plusieurs pages qui présente votre activité, donne confiance et permet de vous contacter en un geste, sur téléphone comme sur ordinateur.',
-    desc: () => `Création de site vitrine à ${biz.city} et en ${AREA} pour commerces, artisans et indépendants : rapide sur téléphone, prêt pour Google. Dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    desc: () => `Création de site vitrine à ${biz.city} pour commerces, artisans et indépendants, par un développeur web freelance du 18e. Dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
     h2: 'Un site vitrine, pour quoi faire ?',
     text: [
       'Quand un client entend parler de vous, il vous cherche sur Google. Un site vitrine lui montre en quelques secondes ce que vous faites, où vous êtes, vos horaires et comment vous joindre. C’est aussi ce qui vous permet d’apparaître dans les résultats de recherche, au lieu de dépendre seulement d’Instagram ou du bouche-à-oreille.',
@@ -1201,9 +1202,27 @@ const SERVICE_PAGES = [
       () => `Vous n’avez besoin que d’une page pour présenter une offre ? Je propose aussi la création de landing page, ${priceText(serviceByName('Landing page'))}.`,
     ],
     gets: ['Nom de domaine enregistré à votre nom', 'Le site vous appartient une fois réglé'],
+    more: [
+      { t: 'Quelles pages prévoir ?', p: 'Un site vitrine n’a pas besoin de beaucoup de pages. Celles-ci répondent aux questions que vos clients se posent avant de vous contacter :',
+        list: [
+          ['Accueil', 'ce que vous faites, pour qui et où, avec un bouton pour vous appeler ou vous écrire.'],
+          ['Prestations', 'une présentation claire de chaque service, avec vos tarifs si vous souhaitez les afficher.'],
+          ['Réalisations', 'vos photos de chantiers, de produits ou de prestations, pour montrer votre travail.'],
+          ['Contact', 'téléphone, horaires, adresse ou zone de déplacement, et un formulaire.'],
+        ] },
+      { t: 'Ce qui fait varier le prix', p: () => `Le prix de départ est de ${serviceByName('Site vitrine').price}. Il augmente avec le nombre de pages et les options que vous choisissez :`,
+        list: [
+          ['Rédaction des textes', () => `si vous préférez ne pas les écrire vous-même, ${priceText(serviceByName('Rédaction des textes du site'))}.`],
+          ['Logo et identité visuelle', () => `si vous n’en avez pas encore, ${priceText(serviceByName('Logo + identité visuelle'))}.`],
+          ['Réservation en ligne', () => `pour que vos clients prennent rendez-vous seuls, ${priceText(serviceByName('Système de réservation / prise de RDV'))}.`],
+          ['Fiche Google', () => `pour apparaître aussi sur Google Maps, ${priceText(serviceByName('Fiche Google Business Profile'))}.`],
+        ] },
+      { t: 'Ce que vous préparez', p: 'Pour démarrer, j’ai besoin de vos textes (même en vrac), de vos photos, de votre logo si vous en avez un, de vos horaires et de vos coordonnées. Vous ne savez pas quoi écrire ? On fait la liste ensemble lors du premier échange.' },
+    ],
     faq: [
       { q: 'Combien coûte un site vitrine ?', a: () => `Un site vitrine commence à ${serviceByName('Site vitrine').price}. Après un premier échange gratuit, je vous envoie un devis détaillé : le prix est fixé avant de commencer. Le nom de domaine et l’hébergement ont un petit coût annuel, indiqué dans le devis.` },
       { q: 'Combien de temps faut-il pour créer un site vitrine ?', a: 'Comptez environ une semaine, à partir du moment où j’ai vos textes et vos photos.' },
+      { q: 'Pourrai-je modifier mon site moi-même ?', a: () => `Oui, si vous le souhaitez. Je peux créer votre site avec WordPress (${priceText(serviceByName('Site WordPress'))}), avec une formation à la prise en main. Sinon, je m’occupe des modifications pour vous, à la demande ou avec un suivi mensuel (dès ${maintenance.price} par mois).` },
       FAQ_OWN,
     ],
     projects: ['wild-kedougou', 'orlena'],
@@ -1252,18 +1271,29 @@ const SERVICE_PAGES = [
   },
   {
     slug: 'refonte-site-internet', kw: 'refonte de site internet', care: 'refonte', icon: 'site',
-    h1: 'Refonte de site internet',
-    title: `Refonte de site internet à ${biz.city} · ${NAME}`,
+    h1: `Refonte de site internet à ${biz.city}`,
+    title: `Refonte de site internet à ${biz.city} dès ${serviceByName('Refonte de site').price} · ${NAME}`,
     services: ['Refonte de site', 'Adaptation mobile / responsive'],
     lead: 'Votre site est lent, daté ou difficile à lire sur téléphone ? Je le refais pour qu’il soit rapide, clair et qu’il donne envie de vous contacter.',
     desc: () => `Refonte de site internet à ${biz.city} et en ${AREA} : un site plus rapide, moderne et lisible sur téléphone, contenus conservés. Dès ${serviceByName('Refonte de site').price}, devis gratuit.`,
-    h2: 'Quand faut-il refaire son site ?',
+    h2: 'Quand refaire son site ?',
     text: [
       'Un site qui met du temps à s’afficher, des textes trop petits sur téléphone, des informations plus à jour, un design d’une autre époque : vos visiteurs partent avant de vous appeler. Google tient compte, lui aussi, de la vitesse et de l’affichage sur téléphone.',
       'Pour la refonte de site internet, je pars de votre site actuel, qu’il soit sur WordPress, Wix ou fait à la main. Je garde ce qui fonctionne (vos textes, vos photos, votre nom de domaine) et je refais le reste : un design moderne, une navigation simple, un affichage rapide sur téléphone et des pages bien préparées pour Google.',
       () => `Si seul l’affichage sur téléphone pose problème, une adaptation mobile peut suffire, ${priceText(serviceByName('Adaptation mobile / responsive'))}.`,
     ],
     gets: ['Vos contenus et votre nom de domaine conservés', 'Nouveau design, pensé d’abord pour le téléphone', 'Bases du référencement Google'],
+    more: [
+      { t: 'Refonte complète ou simple amélioration ?', p: 'Tout refaire n’est pas toujours nécessaire. Je regarde votre site et je vous conseille la solution la plus simple pour votre besoin :',
+        list: [
+          ['Le site est lisible sur ordinateur, mais pas sur téléphone', () => `une adaptation mobile, ${priceText(serviceByName('Adaptation mobile / responsive'))}.`],
+          ['Le site est lent', () => `une optimisation de la vitesse, ${priceText(serviceByName('Optimisation performance / PageSpeed'))}.`],
+          ['Vous voulez quitter Wix, Joomla ou un autre outil', () => `une migration vers WordPress ou un site sur mesure, contenus repris, ${priceText(serviceByName('Migration de CMS'))}.`],
+          ['Le design et les contenus ont vieilli', () => `une refonte, ${priceText(serviceByName('Refonte de site'))}.`],
+        ] },
+      { t: 'Garder votre place sur Google', p: 'C’est le point à ne pas négliger dans une refonte. Si les adresses des pages changent sans précaution, Google et vos clients tombent sur des pages introuvables. Avant de commencer, je fais la liste de vos pages. Je garde ensuite leurs adresses ou je mets en place des redirections, puis je reprends les titres et les descriptions.' },
+      { t: 'Ce que vous préparez', p: 'L’adresse de votre site, les accès à votre outil (WordPress, Wix ou autre), à l’hébergement et au nom de domaine. Si vous ne les retrouvez pas, dites-le-moi au premier échange : on regarde ensemble à qui les demander.' },
+    ],
     faq: [
       { q: 'Combien coûte une refonte de site ?', a: () => `Une refonte commence à ${serviceByName('Refonte de site').price}. Le prix dépend du nombre de pages et de ce qu’il faut refaire : je regarde votre site, puis je vous envoie un devis détaillé, fixé avant de commencer.` },
       { q: 'Vais-je perdre ma place sur Google ?', a: 'Je garde les adresses de vos pages ou je mets en place des redirections, pour que Google et vos clients retrouvent tout. Les titres et les descriptions de vos pages sont repris et améliorés.' },
@@ -1316,14 +1346,16 @@ const SERVICE_PAGES = [
 ];
 // Pages métier (29/11/2026) : mêmes gabarit, prix et règles que les pages
 // services. Une page = de vrais besoins du métier, pas une copie par quartier.
+// Titre et h1 en « création de site pour… » : sur « site internet coiffeur
+// paris », Google montre des salons, pas des créateurs de sites (13/12/2026).
 const TRADE_PAGES = [
   {
     slug: 'site-internet-coiffeur', kw: 'site internet coiffeur', offer: 'reservation', icon: 'calendar', trade: 'Salons de coiffure et barbiers',
-    h1: 'Site internet pour coiffeur et barbier',
-    title: `Site internet coiffeur et barbier à ${biz.city} · ${NAME}`,
+    h1: 'Création de site internet pour coiffeur et barbier',
+    title: `Création de site internet pour coiffeur à ${biz.city} · ${NAME}`,
     services: ['Site vitrine', 'Système de réservation / prise de RDV', 'Fiche Google Business Profile'],
     lead: 'Vos prestations, vos tarifs et vos créneaux libres au même endroit : vos clients réservent seuls, même quand vous avez les mains prises.',
-    desc: () => `Site internet coiffeur ou site internet barbier à ${biz.city} et en ${AREA} : prestations, tarifs, rendez-vous en ligne, fiche Google. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    desc: () => `Création de site internet pour coiffeur et barbier à ${biz.city} : prestations, tarifs, rendez-vous en ligne, fiche Google. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
     h2: 'Un site internet coiffeur, qu’est-ce que ça change ?',
     text: [
       'En pleine coupe, vous ne pouvez pas répondre au téléphone. Avec la prise de rendez-vous en ligne, le client choisit sa prestation et un créneau libre depuis son téléphone, le soir ou le dimanche, et reçoit sa confirmation par e-mail.',
@@ -1340,11 +1372,11 @@ const TRADE_PAGES = [
   },
   {
     slug: 'site-internet-institut-de-beaute', kw: 'site internet institut de beauté', offer: 'reservation', icon: 'calendar', trade: 'Instituts et esthéticiennes',
-    h1: 'Site internet pour institut de beauté',
-    title: `Site internet institut de beauté et esthéticienne à ${biz.city} · ${NAME}`,
+    h1: 'Création de site internet pour institut de beauté',
+    title: `Création de site pour institut de beauté à ${biz.city} · ${NAME}`,
     services: ['Site vitrine', 'Système de réservation / prise de RDV', 'Fiche Google Business Profile'],
     lead: 'Vos soins, leur durée, leur prix et vos disponibilités : vos clientes et clients savent tout avant de réserver.',
-    desc: () => `Site internet institut de beauté ou esthéticienne à ${biz.city} : soins, tarifs, réservation en ligne et fiche Google. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    desc: () => `Création de site internet pour institut de beauté et esthéticienne à ${biz.city} : soins, tarifs, réservation en ligne et fiche Google. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
     h2: 'Présenter vos soins, remplir votre agenda',
     text: [
       'Durée du soin, prix, préparation : ces questions reviennent à chaque message. Un site internet institut de beauté y répond une fois pour toutes, avec une fiche claire par soin.',
@@ -1361,11 +1393,11 @@ const TRADE_PAGES = [
   },
   {
     slug: 'site-internet-boulangerie', kw: 'site internet boulangerie', offer: 'site-vitrine', icon: 'bag', trade: 'Boulangeries et commerces de bouche',
-    h1: 'Site internet pour boulangerie',
-    title: `Site internet boulangerie à ${biz.city} · Click and collect · ${NAME}`,
+    h1: 'Création de site internet pour boulangerie',
+    title: `Création de site internet pour boulangerie à ${biz.city} · ${NAME}`,
     services: ['Site vitrine', 'E-commerce (WooCommerce ou sur mesure)', 'Fiche Google Business Profile'],
     lead: 'Vos produits, vos horaires et, si vous le souhaitez, la commande à retirer en boutique, depuis un téléphone.',
-    desc: () => `Site internet boulangerie à ${biz.city} et en ${AREA} : produits, horaires, fiche Google et site click and collect. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
+    desc: () => `Création de site internet pour boulangerie à ${biz.city} : produits, horaires, fiche Google et site click and collect. Site dès ${serviceByName('Site vitrine').price}, devis gratuit.`,
     h2: 'De la recherche Google à la commande retirée',
     text: [
       'Êtes-vous ouvert dimanche ? Peut-on commander un gâteau pour samedi ? Un site internet boulangerie répond à ces questions sans que vous ayez à décrocher, avec des horaires à jour, vos spécialités et un moyen simple de vous joindre.',
@@ -1411,7 +1443,12 @@ function servicePage(s) {
       <div class="wrap prose svc-prose">
         <h2 class="sec__t" id="svc-why">${esc(s.h2)}</h2>${s.text.map(t => `
         <p>${esc(val(t))}</p>`).join('')}
-        <p>${esc(LOCAL_LINE)}</p>
+        <p>${esc(LOCAL_LINE)}</p>${(s.more || []).map(m => `
+        <h2 class="svc-prose__t">${esc(m.t)}</h2>
+        <p>${esc(val(m.p))}</p>${m.list ? `
+        <ul>${m.list.map(([k, d]) => `
+          <li><strong>${esc(k)}</strong> : ${esc(val(d))}</li>`).join('')}
+        </ul>` : ''}`).join('')}
       </div>
     </section>
 
