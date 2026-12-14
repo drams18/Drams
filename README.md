@@ -12,7 +12,8 @@ https://arphandrame.fr/
 | `/realisations/<projet>` | `realisations/<projet>.html` | Un projet : le besoin, ce que j'ai fait, ce que ça permet |
 | `/tarifs` | `tarifs.html` | 6 offres principales, puis la grille complète (HTML, recherche en JS) |
 | `/a-propos` | `a-propos.html` | Présentation, parcours, CV |
-| `/contact` | `contact.html` | Téléphone, WhatsApp, Instagram, e-mail, LinkedIn, formulaire |
+| `/contact` | `contact.html` | Téléphone, rendez-vous, Instagram, e-mail, LinkedIn, formulaire |
+| `/rendez-vous` | `rendez-vous.html` | Réserver un appel (`js/rendez-vous.js`), créneaux fournis par l'application `../rdv` (rdv.arphandrame.fr, Google Agenda) |
 | `/devis` | `devis.html` | Demande de devis par étapes (`js/devis.js`) |
 | `/avis` | `avis.html` | Avis Google (lien envoyé aux clients) |
 | `/mentions-legales`, `/confidentialite` | | Pages légales |
@@ -38,7 +39,7 @@ Anciennes adresses (`/classique/*`, liens courts) : redirections 301 dans `_redi
   attendant un défilement), un seul `<h1>`, titre et description propres, JSON-LD
   `ProfessionalService`. Le générateur refuse un second `<h1>` ou un tiret cadratin.
 - **Styles** : `css/site.css` (thème clair unique « Cloud Dancer & Cobalt », couleurs dans `:root`, police Inter) +
-  `css/vitrine.css` (pages du site, barre de contact mobile). `css/annexe.css` : devis et avis.
+  `css/vitrine.css` (pages du site, barre de contact mobile). `css/annexe.css` : devis et avis. `css/rendez-vous.css` : réservation d'un appel.
 - **Scripts** : `js/site.js` (menu, filtres, formulaire de contact), `js/tarifs.js` (recherche),
   `js/contact-form.js` (EmailJS chargé à la demande), `js/devis.js`.
 - **Passage aventure → site** (`js/deeplink.js`, `siteHref`) : `#projets/skywalk` →
@@ -49,6 +50,8 @@ Anciennes adresses (`/classique/*`, liens courts) : redirections 301 dans `_redi
   `apple-touch-icon.png` (Google Chrome et `sips` requis).
 - **Mesure d'audience** : Google Analytics 4, chargé seulement après accord (`js/consent.js`,
   `js/analytics.js`, `js/analytics-events.js`). Détails : `docs/analytics-ga4.md`.
+- **Rendez-vous** : pour essayer en local, lancer aussi `npm run dev` dans `../rdv` (port 5190).
+  L'application doit être en ligne avant une mise en ligne du site.
 - **Documents administratifs** : jamais dans `assets/` publié. Le build ne copie aucun PDF de
   `assets/` sauf `CV.pdf`, et `assets/avis-*.pdf` est ignoré par Git.
 

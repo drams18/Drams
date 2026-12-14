@@ -125,6 +125,11 @@
     "index": true
   },
   {
+    "file": "rendez-vous.html",
+    "path": "rendez-vous",
+    "index": true
+  },
+  {
     "file": "devis.html",
     "path": "devis",
     "index": true

@@ -3,9 +3,10 @@
 
      form_start      première saisie dans un formulaire (une fois par
                      formulaire et par page)
-     generate_lead   demande réellement partie : EmailJS a répondu OK
+     generate_lead   demande réellement partie : EmailJS a répondu OK, ou
+                     rendez-vous enregistré (js/rendez-vous.js)
      contact_click   clic sur un moyen de contact (e-mail, téléphone,
-                     SMS, LinkedIn, WhatsApp, Instagram)
+                     SMS, LinkedIn, Instagram) ou sur « Réserver un appel »
      cta_click       clic sur un bouton « Demander un devis » (lien vers
                      /devis), avec l'endroit de la page où il se trouve
      add_to_cart     /tarifs : un pack ou une prestation ajouté au panier
@@ -16,16 +17,16 @@
 
    Paramètres : uniquement des valeurs fixes écrites ici. Jamais un nom,
    une adresse, un numéro, un message, ni le contenu d'un champ.
-     form_type       'contact' | 'devis' | 'panier'
+     form_type       'contact' | 'devis' | 'panier' | 'rendez-vous'
      cta_place       'topbar' | 'menu' | 'hero' | 'problem' | 'offer' |
                      'service' | 'callbar' | 'contact' | 'footer' | 'other'
      item_type       'pack' | 'service'
      site_mode       'classique' | 'aventure'
-     method          'email' | 'phone' | 'sms' | 'linkedin'
-     link_type       'app' | 'webmail' | 'copy' | 'profile'
+     method          'email' | 'phone' | 'sms' | 'linkedin' | 'rendez-vous' | 'instagram'
+     link_type       'app' | 'webmail' | 'copy' | 'profile' | 'page'
 
    Les formulaires préviennent par deux événements DOM émis par
-   js/contact-form.js : « lead:start » et « lead:sent ».
+   js/contact-form.js et js/rendez-vous.js : « lead:start » et « lead:sent ».
    ══════════════════════════════════════════════════════ */
 (function (global) {
   'use strict';
@@ -42,7 +43,7 @@
 
   function formParams(e) {
     var t = e.detail && e.detail.type;
-    var type = t === 'devis' || t === 'panier' ? t : 'contact';
+    var type = t === 'devis' || t === 'panier' || t === 'rendez-vous' ? t : 'contact';
     return { form_type: type, site_mode: siteMode() };
   }
 
@@ -62,7 +63,7 @@
       if (/^sms:/i.test(href)) return { method: 'sms', link_type: 'app' };
       if (/^https:\/\/(mail\.google\.com\/mail\/\?view=cm|outlook\.live\.com\/mail\/)/i.test(href)) return { method: 'email', link_type: 'webmail' };
       if (/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//i.test(href)) return { method: 'linkedin', link_type: 'profile' };
-      if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return { method: 'whatsapp', link_type: 'app' };
+      if (/^\/rendez-vous([?#]|$)/i.test(href)) return { method: 'rendez-vous', link_type: 'page' };
       if (/^https:\/\/(www\.)?instagram\.com\//i.test(href)) return { method: 'instagram', link_type: 'profile' };
       return null;
     }

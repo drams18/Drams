@@ -238,7 +238,7 @@ Tout est filtré dans `js/analytics.js`, par des fonctions testées une à une
 | Événements du site | `safeEvent` | Liste fermée : trois noms d'événement, quatre paramètres, et pour chacun une liste de valeurs. Un nom inconnu, un paramètre manquant ou une valeur hors liste, et l'événement n'est pas envoyé. Un paramètre en trop est retiré. |
 | Adresse contenant une donnée personnelle | `looksPersonal` | Si l'adresse réelle de la page contient un `@` ou un numéro de téléphone français, **la page n'est pas mesurée du tout**. Raison : `gtag.js` lit aussi l'adresse réelle pour ses événements automatiques, hors de portée des filtres ci-dessus. |
 
-Valeurs des paramètres : `form_type` (`contact`, `devis`), `site_mode` (`classique`, `aventure`),
+Valeurs des paramètres : `form_type` (`contact`, `devis`, `panier`, `rendez-vous`), `site_mode` (`classique`, `aventure`),
 `method` (`email`, `phone`, `sms`, `linkedin`), `link_type` (`app`, `webmail`, `copy`, `profile`).
 
 **Liens de contact.** `contact_click` déduit le moyen de contact de la forme du lien et n'envoie

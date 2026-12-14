@@ -14,6 +14,7 @@
      tarifs.html                /tarifs                  tarifs
      a-propos.html              /a-propos                à propos
      contact.html               /contact                 contact
+     rendez-vous.html           /rendez-vous             réserver un appel (js/rendez-vous.js)
      devis.html                 /devis                   demande de devis (js/devis.js)
      avis.html                  /avis                    avis Google (js/reviews.js)
      mentions-legales.html      /mentions-legales
@@ -88,7 +89,8 @@ const JOB_ALT = ['Créateur de sites web', `Développeur web · ${AREA}`, 'Sites
 const TEL_LOCAL = contact.phone;                                   // 07 67 31 84 26
 const TEL_INTL  = '+33' + contact.phone.replace(/\D/g, '').replace(/^0/, '');
 const TEL_HREF  = `tel:${TEL_INTL}`;
-const WA_HREF   = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`;
+// Prise de rendez-vous téléphonique (page /rendez-vous, js/rendez-vous.js).
+const RDV_HREF  = '/rendez-vous';
 const MAIL_HREF = `mailto:${contact.email}`;
 const IG_URL    = contact.instagram;
 const IG_HANDLE = '@' + IG_URL.replace(/\/+$/, '').split('/').pop();
@@ -99,7 +101,7 @@ const CV_URL    = '/assets/CV.pdf';
 const PHOTO     = existsSync(join(ROOT, 'assets/img/arphan-drame.webp')) ? '/assets/img/arphan-drame.webp' : null;
 const GOOGLE_PROFILE = PROFILE_URL && PROFILE_URL !== REVIEW_URL ? PROFILE_URL : '';
 // Image de partage : l'adresse change avec le fichier (?v=empreinte), sinon le
-// cache (Cloudflare, 7 jours ; Facebook, WhatsApp…) garde l'ancienne image.
+// cache (Cloudflare, 7 jours ; Facebook, messageries…) garde l'ancienne image.
 const OG_IMAGE = `${SITE_URL}assets/img/og.jpg?v=${createHash('sha1').update(readFileSync(join(ROOT, 'assets/img/og.jpg'))).digest('hex').slice(0, 8)}`;
 
 // ── Tarifs ─────────────────────────────────────────────
@@ -203,7 +205,6 @@ const SPRITE = `
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.6c-.4 0-.9.4-.9 1.3 0 2.6 3 6.4 6.6 6.9.9.1 1.6-.5 1.7-1.1l.1-.6-2.1-1-.9.9c-1.1-.4-2.5-1.8-2.9-2.9l.9-.9-.9-2.2z" fill="currentColor"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.7-1.9 3.5-1.9 3.2 0 3.5 2.1 3.5 4.8V21h-3v-6.5c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z" fill="currentColor"/></symbol>
@@ -265,7 +266,7 @@ function callbar(current) {
   return `
   <nav class="callbar" aria-label="Me contacter">
     <a class="callbar__a" href="${TEL_HREF}">${icon('phone')}<span>Appeler</span></a>
-    <a class="callbar__a" href="${esc(WA_HREF)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>WhatsApp</span></a>
+    <a class="callbar__a" href="${RDV_HREF}"${current === 'rendez-vous' ? ' aria-current="page"' : ''}>${icon('calendar')}<span>Rendez-vous</span></a>
     <a class="callbar__a callbar__a--cta" href="/devis"${current === 'devis' ? ' aria-current="page"' : ''}>${icon('doc')}<span>Devis<span class="callbar__long"> gratuit</span></span></a>
   </nav>`;
 }
@@ -304,7 +305,7 @@ function footer() {
       <div class="foot__col foot__col--wide">
         <p class="foot__t">Contact</p>
         <a href="${TEL_HREF}">${esc(TEL_LOCAL)}</a>
-        <a href="${esc(WA_HREF)}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="${RDV_HREF}">Prendre rendez-vous</a>
         <a href="${MAIL_HREF}">${esc(contact.email)}</a>
         <a href="${esc(IG_URL)}" target="_blank" rel="noopener">Instagram ${esc(IG_HANDLE)}</a>
       </div>
@@ -514,7 +515,7 @@ function slideCard(p, { eager = false } = {}) {
 
 const contactWays = () => [
   { key: 'phone', ic: 'phone', label: 'Téléphone', value: TEL_LOCAL, href: TEL_HREF, hint: 'Appelez-moi directement' },
-  { key: 'whatsapp', ic: 'whatsapp', label: 'WhatsApp', value: TEL_LOCAL, orb: 'Envoyer un message', href: WA_HREF, ext: true, hint: 'Un message, je vous réponds' },
+  { key: 'rdv', ic: 'calendar', label: 'Rendez-vous', value: 'Choisir un créneau', href: RDV_HREF, hint: 'Je vous appelle à l’heure choisie' },
   { key: 'instagram', ic: 'instagram', label: 'Instagram', value: IG_HANDLE, href: IG_URL, ext: true, hint: 'Écrivez-moi en message privé' },
   { key: 'mail', ic: 'mail', label: 'E-mail', value: contact.email, href: MAIL_HREF, hint: 'Pour un message détaillé' },
   { key: 'linkedin', ic: 'linkedin', label: 'LinkedIn', value: 'arphan-drame', href: LINKEDIN, ext: true, hint: 'Mon profil professionnel' },
@@ -549,7 +550,7 @@ const PROBLEMS = [
 ];
 
 const PROCESS = [
-  { t: 'Premier échange gratuit', d: 'Vous m’expliquez votre activité et votre besoin, par téléphone, WhatsApp ou message. Je vous réponds sous 48 h.' },
+  { t: 'Premier échange gratuit', d: 'Vous m’expliquez votre activité et votre besoin, par téléphone, sur rendez-vous ou par message. Je vous réponds sous 48 h.' },
   { t: 'Devis et maquette', d: 'Je vous envoie un devis clair, puis une maquette pour voir le résultat avant de commencer.' },
   { t: 'Réalisation', d: 'Je construis votre site ou votre outil et je vous montre l’avancement. Vous validez à chaque étape.' },
   { t: 'Mise en ligne et suivi', d: 'Votre site est en ligne. Je vous montre comment l’utiliser et je reste joignable pour la suite.' },
@@ -623,7 +624,7 @@ function homePage() {
           <p class="hero__lead">Pour les commerces, artisans et indépendants d’${AREA}.<span class="hero__more"> Je vous aide à être trouvé sur Google, à recevoir des réservations en ligne et à gagner du temps sur vos tâches.</span></p>
           <div class="hero__cta">
             <a class="btn btn--cta btn--lg" href="/devis" data-magnet>Demander un devis gratuit${icon('arrow')}</a>
-            <a class="btn btn--lg btn--glass hero__alt" href="#contact">${icon('phone')}M’appeler / WhatsApp</a>
+            <a class="btn btn--lg btn--glass hero__alt" href="${RDV_HREF}">${icon('calendar')}Réserver un appel</a>
           </div>
           <p class="hero__trust">${icon('check')}Diagnostic gratuit en 48 h · ${AREA}</p>
         </div>
@@ -821,7 +822,7 @@ function ctaBand(title, text) {
     <section class="sec cta cta--band" aria-label="${esc(title)}">
       <div class="wrap cta__row">
         <div><h2 class="cta__t">${esc(title)}</h2><p>${esc(text)}</p></div>
-        <p class="cta__btns"><a class="btn btn--cta" href="/devis">Demander un devis gratuit${icon('arrow')}</a><a class="btn" href="${esc(WA_HREF)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a></p>
+        <p class="cta__btns"><a class="btn btn--cta" href="/devis">Demander un devis gratuit${icon('arrow')}</a><a class="btn" href="${RDV_HREF}">${icon('calendar')}Réserver un appel</a></p>
       </div>
     </section>`;
 }
@@ -1115,7 +1116,7 @@ function tarifsPage() {
         <h2 class="sheet__t" id="sheetT"></h2>
         <p class="sheet__p price"></p>
         <div class="sheet__body"></div>
-        <p class="sheet__btns"><button type="button" class="btn btn--cta sheet__add" data-add aria-pressed="false"><span class="sheet__add-off">${icon('plus')}Ajouter au panier</span><span class="sheet__add-on">${icon('check')}Dans le panier</span></button><a class="btn" href="${esc(WA_HREF)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a></p>
+        <p class="sheet__btns"><button type="button" class="btn btn--cta sheet__add" data-add aria-pressed="false"><span class="sheet__add-off">${icon('plus')}Ajouter au panier</span><span class="sheet__add-on">${icon('check')}Dans le panier</span></button><a class="btn" href="${RDV_HREF}">${icon('calendar')}Réserver un appel</a></p>
         <p class="sheet__note">${esc(vatNote)}</p>
       </div>
     </dialog>
@@ -1311,10 +1312,10 @@ const SERVICE_PAGES = [
     h2: 'Un site, ça s’entretient',
     text: [
       'Un site laissé sans suivi finit par poser problème : extensions plus à jour, formulaire qui n’envoie plus rien, page qui s’affiche mal, informations dépassées. Souvent, on s’en rend compte quand un client le signale.',
-      'Avec la maintenance de site web, je fais les mises à jour, je corrige ce qui ne va pas et je réalise les petites évolutions dont vous avez besoin : un nouveau tarif, une photo, une page à modifier. Vous avez un seul contact, joignable par téléphone ou WhatsApp.',
+      'Avec la maintenance de site web, je fais les mises à jour, je corrige ce qui ne va pas et je réalise les petites évolutions dont vous avez besoin : un nouveau tarif, une photo, une page à modifier. Vous avez un seul contact, joignable par téléphone ou e-mail.',
       () => `Vous préférez faire appel à moi seulement en cas de besoin ? Le dépannage est facturé ${priceText(depannage)}. Je reprends aussi des sites que je n’ai pas créés : WordPress, Shopify ou sites sur mesure.`,
     ],
-    gets: ['Mises à jour', 'Correctifs', 'Petites évolutions chaque mois', 'Un seul contact, par téléphone ou WhatsApp'],
+    gets: ['Mises à jour', 'Correctifs', 'Petites évolutions chaque mois', 'Un seul contact, par téléphone ou e-mail'],
     faq: [
       { q: 'Combien coûte la maintenance d’un site ?', a: () => `Le suivi mensuel commence à ${maintenance.price} par mois. Sans suivi, le dépannage est facturé ${priceText(depannage)}. Le contenu exact du suivi est écrit dans le devis.` },
       { q: 'Mon site a été fait par quelqu’un d’autre, vous pouvez le reprendre ?', a: 'Oui. Je regarde d’abord comment il est construit, puis je vous dis ce que je peux prendre en charge et à quel prix.' },
@@ -1437,7 +1438,7 @@ function servicePage(s) {
         <li><span>${esc(v.name)}</span><span class="price">${priceHtml(v)}</span></li>`).join('')}
       </ul>${packsOf(svcs).length ? `
       <p class="svc-packs">Aussi compris dans nos packs : ${packsOf(svcs).map(p => `<a href="/tarifs#pack-${p.id}">${esc(p.title)}</a> (dès ${esc(p.amount)})`).join(', ').replace(/, ([^,]*)$/, ' et $1')}.</p>` : ''}
-      <p class="svc-cta"><a class="btn btn--cta btn--lg" href="/devis" data-magnet>Demander un devis gratuit${icon('arrow')}</a><a class="btn btn--lg" href="${esc(WA_HREF)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a></p>`)}
+      <p class="svc-cta"><a class="btn btn--cta btn--lg" href="/devis" data-magnet>Demander un devis gratuit${icon('arrow')}</a><a class="btn btn--lg" href="${RDV_HREF}">${icon('calendar')}Réserver un appel</a></p>`)}
 
     <section class="sec" aria-labelledby="svc-why">
       <div class="wrap prose svc-prose">
@@ -1613,8 +1614,8 @@ ${ctaBand('On travaille ensemble ?', 'Racontez-moi votre activité et ce qui vou
 function contactPage() {
   const page = {
     key: 'contact', path: 'contact', file: 'contact.html',
-    title: `Contact · Appel, WhatsApp, devis gratuit · ${NAME}`,
-    description: `Contacter ${NAME}, ${JOB.toLowerCase()} en ${AREA} : téléphone ${TEL_LOCAL}, WhatsApp, Instagram ${IG_HANDLE}, e-mail ou formulaire. Premier échange gratuit.`,
+    title: `Contact · Appel, rendez-vous, devis gratuit · ${NAME}`,
+    description: `Contacter ${NAME}, ${JOB.toLowerCase()} en ${AREA} : téléphone ${TEL_LOCAL}, rendez-vous en ligne, Instagram ${IG_HANDLE}, e-mail ou formulaire. Premier échange gratuit.`,
     crumbs: [{ name: 'Contact', path: 'contact' }],
   };
   // Le formulaire au centre, les six moyens de contact en bulles autour :
@@ -1656,6 +1657,56 @@ function contactPage() {
 }
 
 // ══════════════════════════════════════════════════════
+// RENDEZ-VOUS TÉLÉPHONIQUE (créneaux affichés par js/rendez-vous.js,
+// fournis par l'application ../rdv, reliée à Google Agenda)
+// ══════════════════════════════════════════════════════
+function rdvPage() {
+  const page = {
+    key: 'rendez-vous', path: 'rendez-vous', file: 'rendez-vous.html',
+    title: `Prendre rendez-vous par téléphone · ${NAME}`,
+    description: `Réservez un appel gratuit avec ${NAME}, ${JOB.toLowerCase()} en ${AREA} : choisissez un créneau libre dans les 7 jours, laissez votre nom et votre numéro.`,
+    crumbs: [{ name: 'Rendez-vous', path: 'rendez-vous' }],
+  };
+  const main = `${pageHead('Rendez-vous', 'Réservez un appel', 'Choisissez un créneau libre dans les 7 jours : je vous appelle à l’heure dite. Gratuit et sans engagement.')}
+    <div class="wrap rdv">
+      <section class="form-card rdv__card" id="rdv" aria-label="Choisir un créneau">
+        <noscript><p>La réservation en ligne a besoin de JavaScript. Appelez-moi directement au <a href="${TEL_HREF}">${esc(TEL_LOCAL)}</a>.</p></noscript>
+        <p class="rdv__wait js-only" data-rdv-wait role="status">Recherche des créneaux libres…</p>
+        <div class="rdv__off" data-rdv-off hidden>
+          <p data-rdv-off-text></p>
+          <p class="rdv__btns"><a class="btn btn--cta" href="${TEL_HREF}">${icon('phone')}Appeler le ${esc(TEL_LOCAL)}</a><button type="button" class="btn" data-rdv-retry>Réessayer</button></p>
+        </div>
+        <form class="rdv__form" data-rdv-form hidden novalidate>
+          <fieldset class="rdv__days"><legend>Quel jour ?</legend><div class="rdv__strip" data-rdv-days></div></fieldset>
+          <fieldset class="rdv__hours" aria-live="polite"><legend>À quelle heure ?</legend><div data-rdv-hours></div></fieldset>
+          <p class="form-status" data-rdv-status role="alert"></p>
+          <div class="rdv__who" data-rdv-who hidden>
+            <p class="rdv__pick" data-rdv-pick aria-live="polite"></p>
+            <label class="field"><span>Votre nom</span><input type="text" name="nom" autocomplete="name" maxlength="60" placeholder="Prénom Nom" required></label>
+            <label class="field"><span>Votre numéro de téléphone</span><input type="tel" name="telephone" autocomplete="tel" maxlength="30" placeholder="06 12 34 56 78" required></label>
+            <label class="rdv__trap" aria-hidden="true">Ne pas remplir<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+            <button type="submit" class="btn btn--cta btn--lg">Demander ce rendez-vous</button>
+            <p class="cform__note">Je confirme chaque demande moi-même, par SMS ou par téléphone. Votre nom et votre numéro servent uniquement à ce rendez-vous. <a href="/confidentialite">Confidentialité</a></p>
+          </div>
+        </form>
+        <div class="rdv__done" data-rdv-done tabindex="-1" hidden>
+          <h2 class="block__t" data-rdv-done-t></h2>
+          <p class="rdv__when" data-rdv-done-when></p>
+          <p data-rdv-done-text></p>
+          <p class="rdv__btns" data-rdv-go><button type="button" class="btn" data-rdv-again>Choisir un autre créneau</button><button type="button" class="btn" data-rdv-cancel>Annuler ou changer de créneau</button><a class="btn btn--ghost" href="${TEL_HREF}">${icon('phone')}${esc(TEL_LOCAL)}</a></p>
+          <div class="rdv__sure" data-rdv-sure hidden>
+            <p>Ce rendez-vous sera annulé, puis vous pourrez en choisir un autre si vous le souhaitez.</p>
+            <p class="rdv__btns"><button type="button" class="btn btn--cta" data-rdv-yes>Oui, l’annuler</button><button type="button" class="btn" data-rdv-no>Le garder</button></p>
+          </div>
+          <p class="form-status is-error" data-rdv-done-err role="alert"></p>
+        </div>
+      </section>
+    </div>`;
+  const jsonld = graph(page, { '@type': 'ContactPage', name: page.title, description: page.description, mainEntity: { '@id': BUSINESS_ID } });
+  return [page, shell(page, { main, jsonld, keepMode: true, css: ['/css/rendez-vous.css'], scripts: ['/js/rendez-vous.js'] })];
+}
+
+// ══════════════════════════════════════════════════════
 // DEVIS, AVIS, 404 (contenu rendu par leurs scripts)
 // ══════════════════════════════════════════════════════
 function devisPage() {
@@ -1677,7 +1728,7 @@ function devisPage() {
           <p class="step__help">Ce formulaire a besoin de JavaScript. Décrivez votre projet par e-mail à <a href="${MAIL_HREF}?subject=Demande%20de%20devis">${esc(contact.email)}</a>, ou appelez le <a href="${TEL_HREF}">${esc(TEL_LOCAL)}</a>.</p>
         </noscript>
       </div>
-      <p class="wizard__alt">Plus simple pour vous ? <a href="${TEL_HREF}">Appelez le ${esc(TEL_LOCAL)}</a> ou <a href="${esc(WA_HREF)}" target="_blank" rel="noopener">écrivez sur WhatsApp</a>.</p>
+      <p class="wizard__alt">Plus simple pour vous ? <a href="${TEL_HREF}">Appelez le ${esc(TEL_LOCAL)}</a> ou <a href="${RDV_HREF}">réservez un appel</a>.</p>
     </div>`;
   return [page, shell(page, { main, jsonld: graph(page, { name: page.title, description: page.description }), keepMode: true, css: ['/css/annexe.css'], scripts: ['/js/contact-form.js', '/js/devis.js'] })];
 }
@@ -1769,7 +1820,7 @@ function privacyPage() {
     description: 'Quelles données le site traite (formulaires, mesure d’audience), pourquoi, combien de temps, et comment exercer vos droits.',
     crumbs: [{ name: 'Confidentialité', path: 'confidentialite' }],
   };
-  const main = `${pageHead('', 'Confidentialité et cookies', 'Ce que le site fait de vos données, en clair. Dernière mise à jour : 30 octobre 2026.')}
+  const main = `${pageHead('', 'Confidentialité et cookies', 'Ce que le site fait de vos données, en clair. Dernière mise à jour : 14 décembre 2026.')}
     <div class="wrap prose legal">
       <h2>Qui est responsable de vos données</h2>
       <p>${esc(biz.legalName)}, ${esc(biz.status.toLowerCase())}, SIRET ${esc(biz.siret)}, ${biz.address.map(esc).join(', ')}. Contact : <a href="${MAIL_HREF}">${esc(contact.email)}</a>.</p>
@@ -1779,6 +1830,7 @@ function privacyPage() {
         <thead><tr><th>Quand</th><th>Données</th><th>Pourquoi</th><th>Base légale</th><th>Durée</th></tr></thead>
         <tbody>
           <tr><td>Formulaire de contact</td><td>Nom, e-mail, téléphone (facultatif), message</td><td>Vous répondre</td><td>Mesures précontractuelles prises à votre demande</td><td>3 ans après notre dernier échange</td></tr>
+          <tr><td>Rendez-vous téléphonique</td><td>Nom, numéro de téléphone, créneau choisi. Votre adresse IP, transformée en empreinte, pour limiter les envois abusifs</td><td>Vous rappeler à l’heure convenue</td><td>Mesures précontractuelles prises à votre demande (empreinte : intérêt légitime, sécurité)</td><td>6 mois dans l’outil de réservation, 3 ans au plus après notre dernier échange dans mon agenda. Empreinte : 3 jours au plus</td></tr>
           <tr><td>Demande de devis (formulaire ou mini-jeu)</td><td>Prénom, nom, e-mail, téléphone (facultatif), message, réponses aux questions (type de projet, besoin, budget…)</td><td>Étudier votre projet et vous faire une proposition</td><td>Mesures précontractuelles prises à votre demande</td><td>3 ans après notre dernier échange ; si vous devenez client, durée légale de conservation des documents comptables</td></tr>
           <tr><td>Mesure d’audience, seulement si vous l’acceptez</td><td>Pages vues, clics sur un moyen de contact, envoi d’un formulaire (jamais son contenu), identifiant de cookie, données techniques du navigateur</td><td>Savoir quelles pages sont utiles</td><td>Votre consentement</td><td>Cookies : 13 mois au plus. Données dans Google Analytics : 14 mois au plus</td></tr>
           <tr><td>Fonctionnement du site</td><td>Réglages enregistrés dans votre navigateur (voir plus bas)</td><td>Brouillon de devis, progression du mode aventure, votre choix sur les cookies</td><td>Nécessaires au fonctionnement</td><td>Voir le tableau des cookies</td></tr>
@@ -1790,8 +1842,9 @@ function privacyPage() {
       <ul>
         <li><strong>EmailJS</strong> (EmailJS Pte. Ltd., Singapour) : achemine les messages des formulaires jusqu’à ma boîte e-mail.</li>
         <li><strong>Google (Gmail)</strong> : ma messagerie, où les messages sont reçus et conservés.</li>
+        <li><strong>Google Agenda</strong> : mon agenda, où un rendez-vous confirmé est inscrit avec votre nom et votre numéro.</li>
         <li><strong>Google Analytics</strong> (Google Ireland Ltd) : mesure d’audience, uniquement après votre accord.</li>
-        <li><strong>Cloudflare</strong> : hébergement et distribution du site (adresse IP, journaux techniques), transmission vers ma messagerie des e-mails envoyés à ${esc(contact.email)}.</li>
+        <li><strong>Cloudflare</strong> : hébergement et distribution du site (adresse IP, journaux techniques), hébergement de l’outil de réservation des rendez-vous, transmission vers ma messagerie des e-mails envoyés à ${esc(contact.email)}.</li>
         <li><strong>jsDelivr</strong> : fournit le petit programme d’envoi des formulaires, chargé quand vous commencez à en remplir un.</li>
       </ul>
       <p>Certains de ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Google et Cloudflare adhèrent au cadre de protection des données UE-États-Unis (Data Privacy Framework). Les serveurs d’EmailJS sont situés aux États-Unis : ce transfert est encadré par les clauses contractuelles types de la Commission européenne.</p>
@@ -1805,6 +1858,7 @@ function privacyPage() {
           <tr><td>drame.consent</td><td>Votre choix sur les cookies</td><td>6 mois, puis redemandé</td><td>Non</td></tr>
           <tr><td>drame.portfolio.mode, drame.aventure.save</td><td>Dernier mode utilisé, progression du mode aventure</td><td>Jusqu’à ce que vous les effaciez</td><td>Non</td></tr>
           <tr><td>drame.reviews</td><td>Rappel discret pour un client invité à laisser un avis</td><td>Jusqu’à ce que vous l’effaciez</td><td>Non</td></tr>
+          <tr><td>drame.rdv</td><td>Suivi de votre demande de rendez-vous, pour vous montrer si elle est confirmée</td><td>Jusqu’à l’heure du rendez-vous, effacé à votre visite suivante de la page</td><td>Non</td></tr>
           <tr><td>drame.buildproject et autres réglages de session</td><td>Brouillon de demande de devis, navigation</td><td>Fermeture de l’onglet</td><td>Non</td></tr>
         </tbody>
       </table></div>
@@ -1829,7 +1883,7 @@ rmSync(join(ROOT, 'realisations'), { recursive: true, force: true });
 
 const built = [
   homePage(), realisationsPage(), ...ordered.map(projectPage), tarifsPage(), ...[...SERVICE_PAGES, ...TRADE_PAGES].map(servicePage), aproposPage(), contactPage(),
-  devisPage(), avisPage(), legalPage(), privacyPage(), notFoundPage(),
+  rdvPage(), devisPage(), avisPage(), legalPage(), privacyPage(), notFoundPage(),
 ];
 for (const [page, html] of built) {
   if ((html.match(/<h1[\s>]/g) || []).length > 1) throw new Error(`${page.file} : plusieurs <h1>`);

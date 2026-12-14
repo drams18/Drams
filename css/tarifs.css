@@ -415,7 +415,7 @@ html:has(.sheet[open]), html:has(.shopdlg[open]) { overflow: hidden; }
 .sheet__body .tile__inc li { font-size: 15px; }
 .sheet__body .tile__go { display: none; }
 .sheet__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.sheet__btns a[href^="https://wa.me"] .ico { color: var(--wa); }
+.sheet__btns a[href="/rendez-vous"] .ico { color: var(--rdv); }
 .sheet__note { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 @keyframes tf-sheet { from { opacity: 0; transform: translateY(26px) scale(.96); } }
 @keyframes tf-sheet-up { from { transform: translateY(100%); } }

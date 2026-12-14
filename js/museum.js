@@ -183,9 +183,6 @@ const SECTIONS = {
     accent: '#ff2bb0',
     email: 'contact@arphandrame.fr',
     phone: '07 67 31 84 26',
-    // Même numéro pour WhatsApp (wa.me attend le numéro international, sans +).
-    whatsapp: '33767318426',
-    whatsappText: 'Bonjour Arphan, je vous contacte depuis votre site au sujet d\'un projet.',
     instagram: 'https://www.instagram.com/nahpra.dev/',
     tiktok: 'https://www.tiktok.com/@nahpra.dev',
     // Page Facebook : données structurées seulement (pas de bulle de contact).

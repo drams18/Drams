@@ -57,10 +57,10 @@
   var UTM_VALUE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$/;
   // Événements que le site a le droit d'envoyer, et leurs seules valeurs.
   var VALUES = {
-    form_type: ['contact', 'devis', 'panier'],
+    form_type: ['contact', 'devis', 'panier', 'rendez-vous'],
     site_mode: ['classique', 'aventure'],
-    method: ['email', 'phone', 'sms', 'linkedin', 'whatsapp', 'instagram'],
-    link_type: ['app', 'webmail', 'copy', 'profile'],
+    method: ['email', 'phone', 'sms', 'linkedin', 'rendez-vous', 'instagram'],
+    link_type: ['app', 'webmail', 'copy', 'profile', 'page'],
     cta_place: ['topbar', 'menu', 'hero', 'problem', 'offer', 'service', 'callbar', 'contact', 'footer', 'other'],
     item_type: ['pack', 'service'],
   };

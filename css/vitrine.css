@@ -22,7 +22,7 @@
   --ease-out: cubic-bezier(.16,1,.3,1);
 }
 /* Couleurs des canaux de contact (bulles de /contact). */
-:root { --wa: #14a557; --ig: #d62f73; --li: #0a66c2; --mail: #7b4fd6; --tt: #0e9aac; }
+:root { --rdv: #0b8f6a; --ig: #d62f73; --li: #0a66c2; --mail: #7b4fd6; --tt: #0e9aac; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + 12px); }
 body { min-height: 100vh; padding-bottom: var(--bar); overflow-x: clip; }
@@ -154,7 +154,7 @@ a { text-underline-offset: 3px; }
     background: var(--surface); border: 1px solid var(--line-2); border-radius: 14px;
   }
   .callbar__a .ico { width: 19px; height: 19px; }
-  .callbar__a[href^="https://wa.me"] .ico { color: var(--wa); }
+  .callbar__a[href="/rendez-vous"] .ico { color: var(--rdv); }
   .callbar__a--cta { color: var(--cta-ink); background: var(--cta); border-color: var(--cta); font-weight: 750; }
   .callbar { transition: transform .3s var(--ease-out); }
   /* Clavier ouvert (formulaire) : la barre laisse la place (js/site.js) */
@@ -503,7 +503,7 @@ details[open] > summary .faq__chev { transform: rotate(180deg); }
 }
 .way:hover { border-color: var(--accent); transform: translateY(-1px); }
 .way__ico { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 12px; }
-.way--whatsapp .way__ico { color: var(--wa); background: color-mix(in srgb, var(--wa) 13%, transparent); }
+.way--rdv .way__ico { color: var(--rdv); background: color-mix(in srgb, var(--rdv) 13%, transparent); }
 .way__txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .way__l { font-size: 13px; font-weight: 600; color: var(--muted); }
 .way__v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16.5px; font-weight: 700; }
@@ -514,7 +514,7 @@ details[open] > summary .faq__chev { transform: rotate(180deg); }
 .cta__t { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -.025em; }
 .cta__row p { margin-top: 8px; color: var(--text-2); }
 .cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.cta__btns .ico[href], .cta__btns a[href^="https://wa.me"] .ico { color: var(--wa); }
+.cta__btns a[href="/rendez-vous"] .ico { color: var(--rdv); }
 @media (min-width: 900px) { .cta__row { grid-template-columns: minmax(0, 1fr) auto; } }
 
 /* Page Contact : le formulaire au centre, six bulles autour (trois de
@@ -534,7 +534,7 @@ details[open] > summary .faq__chev { transform: rotate(180deg); }
   color: var(--text); text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
 .orb--phone     { --cat: var(--cta); }
-.orb--whatsapp  { --cat: var(--wa); }
+.orb--rdv       { --cat: var(--rdv); }
 .orb--instagram { --cat: var(--ig); }
 .orb--mail      { --cat: var(--mail); }
 .orb--linkedin  { --cat: var(--li); }
@@ -609,7 +609,7 @@ details[open] > summary .faq__chev { transform: rotate(180deg); }
 .free__txt p { margin-top: 4px; color: var(--text-2); }
 .free__txt .free__note { margin-top: 8px; font-size: 14px; color: var(--text-3, var(--text-2)); }
 .free__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.free__btns a[href^="https://wa.me"] .ico { color: var(--wa); }
+.free__btns a[href="/rendez-vous"] .ico { color: var(--rdv); }
 @media (min-width: 900px) { .free { grid-template-columns: auto minmax(0, 1fr) auto; } }
 
 .search { position: relative; max-width: 560px; margin: 0 0 8px; }
