@@ -20,8 +20,9 @@ const SITE = existsSync('scripts/pages.json') ? JSON.parse(readFileSync('scripts
 const PAGES = [...SITE.map(p => p.file.replace(/\.html$/, '')), 'aventure', 'construire-projet'];
 
 // Copiés tels quels : scripts non-modules, médias, config Cloudflare.
-// css/ aussi (consent.js, captures).
-const STATIC = ['js', 'css', 'assets', 'sounds',
+// css/ aussi (consent.js, captures). papyo/ : pages légales de l'application Papyo,
+// générées dans scan-app (npm run legal:html), jamais modifiées ici.
+const STATIC = ['js', 'css', 'assets', 'sounds', 'papyo',
   '_headers', '_redirects', 'robots.txt', 'sitemap.xml'];
 
 const PRIVATE = /(^|[\\/])assets[\\/](?!CV\.pdf$)[^\\/]+\.pdf$/;
